@@ -1,0 +1,42 @@
+<?php
+session_start();
+if (!isset($_SESSION['username'])) {
+  header('Location: login.html');
+  exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airport Lost & Found</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-blue-50 min-h-screen flex flex-col">
+  <header class="bg-blue-900 text-white py-6 shadow-md">
+    <div class="container mx-auto flex items-center justify-between px-4">
+      <div class="flex items-center space-x-3">
+        <span class="text-2xl font-bold tracking-wide">Airport Lost &amp; Found</span>
+      </div>
+      <div class="space-x-4">
+        <a href="login.html" class="text-blue-700 hover:underline">Login</a>
+        <a href="my-reports.html" class="text-blue-700 hover:underline">My Reports</a>
+        <a href="backend/logout.php" class="text-red-600 hover:underline">Logout</a>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1 flex flex-col items-center justify-center text-center px-4">
+    <h1 class="text-4xl font-bold mb-4 mt-10">Welcome to the Airport Lost &amp; Found</h1>
+    <p class="text-lg text-gray-700 mb-8 max-w-xl">Easily report lost or found items, search for your belongings, and help us reunite items with their owners. Our service is fast, secure, and available to all airport visitors and staff.</p>
+    <div class="flex flex-col sm:flex-row gap-6 mb-12">
+      <a href="report-lost.html" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-4 rounded-lg font-semibold shadow">Report Lost Item</a>
+      <a href="report-found.html" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold shadow">Report Found Item</a>
+      <a href="search.html" class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold shadow">View Found Items</a>
+    </div>
+  </main>
+  <footer class="bg-blue-900 text-blue-100 py-4 text-center text-sm">
+    &copy; 2024 Airport Lost &amp; Found. All rights reserved.
+  </footer>
+</body>
+</html> 
